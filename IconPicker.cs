@@ -6,6 +6,7 @@ namespace OriathHub.Plugins.Radar
     using ImGuiNET;
     using Newtonsoft.Json;
     using OriathHub;
+    using OriathHub.Utils;
 
     /// <summary>
     ///     A class to store the currently selected icon.
@@ -109,7 +110,7 @@ namespace OriathHub.Plugins.Radar
         public void ShowSettingWidget()
         {
             ImGui.PushID(this.GetHashCode());
-            ImGui.PushItemWidth(200);
+            ImGui.PushItemWidth(ImGuiHelper.Scaled(200f));
             ImGui.InputFloat($"##iconscale", ref this.iconScale, 1f, 1f);
             ImGui.PopItemWidth();
             ImGui.SameLine();

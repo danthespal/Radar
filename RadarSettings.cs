@@ -464,7 +464,7 @@ namespace OriathHub.Plugins.Radar
                     {
                         if (!poiMonsterLabelStage.TryGetValue(poimonster.Key, out var labelDraft))
                             labelDraft = this.POIMonsterGroupLabels.TryGetValue(poimonster.Key, out var saved) ? saved : string.Empty;
-                        ImGui.SetNextItemWidth(120f);
+                        ImGui.SetNextItemWidth(ImGuiHelper.Scaled(120f));
                         if (ImGui.InputTextWithHint($"##lbl_poi_{poimonster.Key}", "Custom label...", ref labelDraft, 64))
                         {
                             poiMonsterLabelStage[poimonster.Key] = labelDraft;
@@ -473,7 +473,7 @@ namespace OriathHub.Plugins.Radar
                         ImGui.SameLine();
                         if (!poiMonsterNumStage.TryGetValue(poimonster.Key, out var pendingNum))
                             pendingNum = poimonster.Key;
-                        ImGui.SetNextItemWidth(50f);
+                        ImGui.SetNextItemWidth(ImGuiHelper.Scaled(50f));
                         ImGui.InputInt($"##num_poi_{poimonster.Key}", ref pendingNum, 0, 0);
                         poiMonsterNumStage[poimonster.Key] = pendingNum;
                         ImGui.SameLine();
@@ -578,7 +578,7 @@ namespace OriathHub.Plugins.Radar
                     {
                         if (!specialObjLabelStage.TryGetValue(obj.Key, out var labelDraft))
                             labelDraft = this.SpecialObjectGroupLabels.TryGetValue(obj.Key, out var saved) ? saved : string.Empty;
-                        ImGui.SetNextItemWidth(120f);
+                        ImGui.SetNextItemWidth(ImGuiHelper.Scaled(120f));
                         if (ImGui.InputTextWithHint($"##lbl_soi_{obj.Key}", "Custom label...", ref labelDraft, 64))
                         {
                             specialObjLabelStage[obj.Key] = labelDraft;
@@ -588,7 +588,7 @@ namespace OriathHub.Plugins.Radar
                         ImGui.SameLine();
                         if (!specialObjNumStage.TryGetValue(obj.Key, out var pendingNum))
                             pendingNum = obj.Key;
-                        ImGui.SetNextItemWidth(50f);
+                        ImGui.SetNextItemWidth(ImGuiHelper.Scaled(50f));
                         ImGui.InputInt($"##num_soi_{obj.Key}", ref pendingNum, 0, 0);
                         specialObjNumStage[obj.Key] = pendingNum;
                         ImGui.SameLine();

@@ -143,7 +143,7 @@
             ImGui.ColorEdit4("Map Color", ref this.Settings.WalkableMapColor);
             this.ReloadMapTextureWhenEditCompletes();
 
-            ImGui.SetNextItemWidth(180f);
+            ImGui.SetNextItemWidth(ImGuiHelper.Scaled(180f));
             ImGui.SliderInt("Map Border Thickness", ref this.Settings.WalkableMapBorderThickness, 1, 8);
             this.ReloadMapTextureWhenEditCompletes();
 
@@ -346,7 +346,7 @@
             }),
             new SettingSearchEntry("Settings", "Map Border Thickness", () =>
             {
-                ImGui.SetNextItemWidth(180f);
+                ImGui.SetNextItemWidth(ImGuiHelper.Scaled(180f));
                 ImGui.SliderInt("Map Border Thickness", ref this.Settings.WalkableMapBorderThickness, 1, 8);
                 this.ReloadMapTextureWhenEditCompletes();
             }),
@@ -390,7 +390,7 @@
             if (this.Settings.ModifyCullWindow)
             {
                 ImGui.SetNextWindowPos(largeMap.Center, ImGuiCond.Appearing);
-                ImGui.SetNextWindowSize(new Vector2(400f), ImGuiCond.Appearing);
+                ImGui.SetNextWindowSize(ImGuiHelper.Scaled(new Vector2(400f)), ImGuiCond.Appearing);
                 ImGui.Begin("Large Map Culling Window");
                 ImGui.TextWrapped("This is a culling window for the large map icons. " +
                                   "Any large map icons outside of this window will be hidden automatically. " +
@@ -1730,7 +1730,7 @@
 
                 bool confirmed = ImGui.InputText("##dbgAddPoiName", ref this._pendingDisplayName, 200,
                     ImGuiInputTextFlags.EnterReturnsTrue);
-                if (confirmed || ImGui.Button("OK", new Vector2(80, 0)))
+                if (confirmed || ImGui.Button("OK", ImGuiHelper.Scaled(new Vector2(80, 0))))
                 {
                     if (!string.IsNullOrEmpty(this._pendingDisplayName))
                         this.AddPOIWithDisplayName(this._pendingPoiPath, this._pendingDisplayName);
@@ -1740,7 +1740,7 @@
                 }
 
                 ImGui.SameLine();
-                if (ImGui.Button("Cancel", new Vector2(80, 0)) || ImGui.IsKeyPressed(ImGuiKey.Escape))
+                if (ImGui.Button("Cancel", ImGuiHelper.Scaled(new Vector2(80, 0))) || ImGui.IsKeyPressed(ImGuiKey.Escape))
                 {
                     this._pendingPoiPath = string.Empty;
                     this._pendingDisplayName = string.Empty;
@@ -1788,7 +1788,7 @@
                 && cx2 >= this._debugWinPos.X && cx2 <= this._debugWinPos.X + this._debugWinSize.X
                 && cy2 >= this._debugWinPos.Y && cy2 <= this._debugWinPos.Y + this._debugWinSize.Y;
 
-            ImGui.SetNextWindowSize(new Vector2(640, 420), ImGuiCond.Appearing);
+            ImGui.SetNextWindowSize(ImGuiHelper.Scaled(new Vector2(640, 420)), ImGuiCond.Appearing);
             ImGui.SetNextWindowBgAlpha(0.88f);
             ImGui.Begin("Terrain POI Debug###radarPoiDebugWin",
                 cursorOver ? ImGuiWindowFlags.None : ImGuiWindowFlags.NoInputs);
@@ -1799,10 +1799,10 @@
             ImGui.TextColored(new Vector4(1f, 0.8f, 0.4f, 1f), $"Area: {this.currentAreaName}");
             ImGui.Separator();
 
-            ImGui.SetNextItemWidth(180f);
+            ImGui.SetNextItemWidth(ImGuiHelper.Scaled(180f));
             ImGui.InputInt("Max Frequency", ref this.Settings.POIFrequencyFilter);
             ImGui.SameLine();
-            ImGui.SetNextItemWidth(220f);
+            ImGui.SetNextItemWidth(ImGuiHelper.Scaled(220f));
             ImGui.InputText("Text Filter##dbgFilter", ref this.tmpTileFilter, 200);
 
             ImGui.Separator();
