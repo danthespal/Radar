@@ -2632,6 +2632,20 @@
     {
       "Name": "*",
       "Rooms": [
+        "*mission*"
+      ],
+      "ExpectedCount": 1,
+      "DisplayName": "League Mechanic"
+    },
+    {
+      "Name": "Metadata/MiscellaneousObjects/Expedition2/Expedition2Encounter",
+      "ExpectedCount": 1,
+      "DisplayName": "League Mechanic",
+      "TargetType": "Entity"
+    },
+    {
+      "Name": "*",
+      "Rooms": [
         "*rune*"
       ],
       "ExpectedCount": 1,
@@ -2644,6 +2658,11 @@
       ],
       "ExpectedCount": 1,
       "DisplayName": "Boss Room"
+    },
+    {
+      "Name": "Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDevice*.tdt",
+      "ExpectedCount": 1,
+      "DisplayName": "Temple"
     },
     {
       "Name": "Metadata/Terrain/islands/tiles/bloodfever/wharewall/alleyway_to_smallalley_ccst_01.tdt",
